@@ -1,0 +1,51 @@
+epochs: 200
+gpu: cuda:0
+lr_decay_patience: 7
+early_stop_patience: 15
+lr_decay_factor: 0.3
+split by: data_index  #data_index,IL_index
+seed: 1
+k : 5
+model_type: gnn
+
+#SO2 4/2 tensor(0.4251) tensor(0.2304) torch.Size([355, 1, 1])
+#NH3 2/2 tensor(0.4371) tensor(0.2423) torch.Size([345, 1, 1])
+#H2S 2/2 tensor(0.2366) tensor(0.1587) torch.Size([1065, 1, 1])
+#CH4 4/8 tensor(0.0460) tensor(0.0469) torch.Size([2105, 1, 1])
+#CO2 16/32 tensor(0.3087) tensor(0.2379) torch.Size([13579, 1, 1])
+#H2 2/2 tensor(0.0598) tensor(0.1144) torch.Size([601, 1, 1])
+#O2 4/2 tensor(0.0397) tensor(0.0664) torch.Size([1007, 1, 1])
+#N2 2/2 tensor(0.0800) tensor(0.0948) torch.Size([523, 1, 1])
+#N2O 2/2  tensor(0.1925) tensor(0.1936) torch.Size([599, 1, 1])
+#C2H6 2/2 tensor(0.0613) tensor(0.1020) torch.Size([725, 1, 1])
+
+
+task: N2
+batch_size: 2
+init_lr: 0.0003
+min_lr :  0.0001
+weight_decay : 0
+
+DA : False
+Freeze : False
+Load pretrained model : True
+
+transformer:
+  ntoken: 2000
+  d_model: 128
+  nhead: 4
+  d_hid: 512
+  nlayers: 3
+  dropout: 0
+
+
+gat:
+  in_channels: 40
+  out_channels: 1
+  edge_dim: 10
+  hidden_channels: 512
+  num_layers: 3
+  num_timesteps: 10
+  dropout:  0
+
+#
